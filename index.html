@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>С Новым годом!</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Фон -->
+    <div class="background"></div>
+    <div class="overlay"></div>
+
+    <!-- Снег -->
+    <canvas id="snow"></canvas>
+
+    <!-- Шапка -->
+    <header>
+        <div class="logo">НОВЫЙ ГОД / 2027</div>
+        <div class="header-date">НОВОГОДНЯЯ НОЧЬ · 31.12</div>
+    </header>
+
+    <main>
+
+        <section class="greeting">
+
+            <div class="eyebrow">
+                <span>✳</span>
+                ВРЕМЯ ЗАГАДЫВАТЬ ЖЕЛАНИЯ
+            </div>
+
+            <h1>
+                С Новым<br>
+                <span>годом!</span>
+            </h1>
+
+            <p class="description">
+                Пусть эта ночь станет началом чего-то
+                удивительного. Новые мечты, новые истории
+                и ещё 365 поводов быть счастливым.
+            </p>
+
+            <!-- Таймер -->
+            <div class="countdown-block">
+
+                <div class="countdown-heading">
+                    ДО НОВОГО ГОДА ОСТАЛОСЬ
+                    <span class="live-dot"></span>
+                </div>
+
+                <div class="countdown">
+
+                    <div class="time-unit">
+                        <span id="days">00</span>
+                        <small>ДНЕЙ</small>
+                    </div>
+
+                    <span class="separator">:</span>
+
+                    <div class="time-unit">
+                        <span id="hours">00</span>
+                        <small>ЧАСОВ</small>
+                    </div>
+
+                    <span class="separator">:</span>
+
+                    <div class="time-unit">
+                        <span id="minutes">00</span>
+                        <small>МИНУТ</small>
+                    </div>
+
+                    <span class="separator">:</span>
+
+                    <div class="time-unit">
+                        <span id="seconds">00</span>
+                        <small>СЕКУНД</small>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Интерактивные кнопки -->
+            <div class="actions">
+
+                <button id="letterButton" class="action-button">
+                    <span>01</span>
+                    Открыть поздравление
+                    <span class="arrow">↗</span>
+                </button>
+
+                <button id="wishButton" class="action-button">
+                    <span>02</span>
+                    Загадать желание
+                    <span class="arrow">↗</span>
+                </button>
+
+                <button id="snowButton" class="action-button">
+                    <span>03</span>
+                    Выключить снег
+                    <span class="arrow">✳</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Интерактивная звезда -->
+        <button id="starButton" class="magic-star" aria-label="Получить пожелание">
+            <img src="star.png" alt="">
+        </button>
+
+        <div id="starMessage" class="star-message">
+            Нажми на звезду
+        </div>
+
+        <div class="bottom-note">
+            <span>САМЫЕ ТЁПЛЫЕ ПОЖЕЛАНИЯ</span>
+            <span>✳</span>
+        </div>
+
+    </main>
+
+    <footer>
+
+        <span>СДЕЛАНО С НОВОГОДНИМ НАСТРОЕНИЕМ</span>
+    </footer>
+
+
+    <!-- Окно поздравления -->
+    <div class="modal" id="letterModal">
+
+        <div class="modal-content">
+
+            <button class="close-button" data-close="letterModal">
+                ×
+            </button>
+
+            <div class="modal-label">01 / НОВОГОДНЕЕ ПИСЬМО</div>
+
+            <div class="letter-decoration">✳</div>
+
+            <h2>С Новым годом!</h2>
+
+            <p>
+                Ещё один год подходит к концу.
+                Впереди столько всего неизвестного,
+                столько возможностей и новых историй.
+            </p>
+
+            <p>
+                Желаю тебе побольше счастливых моментов,
+                верных людей рядом, исполнения самых
+                заветных желаний и, конечно, побольше
+                поводов улыбаться.
+            </p>
+
+            <p>
+                Пусть всё самое хорошее обязательно
+                случится. С праздником!
+            </p>
+
+            <div class="letter-signature">
+                С теплом и новогодним настроением ✳
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Окно желания -->
+    <div class="modal" id="wishModal">
+
+        <div class="modal-content">
+
+            <button class="close-button" data-close="wishModal">
+                ×
+            </button>
+
+            <div class="modal-label">02 / ТВОЁ ЖЕЛАНИЕ</div>
+
+            <div class="letter-decoration">☆</div>
+
+            <h2>О чём мечтаешь?</h2>
+
+            <p>
+                Загадай желание. Возможно,
+                именно этот год станет тем самым.
+            </p>
+
+            <form id="wishForm">
+
+                <textarea
+                    id="wishInput"
+                    placeholder="Моё желание..."
+                    maxlength="300"
+                    required
+                ></textarea>
+
+                <button type="submit" class="submit-button">
+                    Загадать желание ↗
+                </button>
+
+            </form>
+
+            <div id="wishResult" class="wish-result">
+                Твоё желание отправилось к звёздам ✳
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
